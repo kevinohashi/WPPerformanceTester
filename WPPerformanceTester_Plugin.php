@@ -69,9 +69,8 @@ class WPPerformanceTester_Plugin extends WPPerformanceTester_LifeCycle {
                   $arr_cfg['db.name'] = DB_NAME; 
                 }
                 
-                $arr_benchmark = test_benchmark($arr_cfg);
-                $arr_wordpress = test_wordpress();
-              
+                $arr_benchmark = apply_filters('wpperformancetester_benchmark', test_benchmark($arr_cfg));
+                $arr_wordpress = apply_filters('wpperformancetester_wordpress', test_wordpress());
 
                 //charting from results goes here
                 ?>
